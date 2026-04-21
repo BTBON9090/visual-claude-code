@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ── 设计令牌（深色主题 - 默认）── */
+@theme {
+  --color-bg-base:      #0D0D0D;
+  --color-bg-panel:     #141414;
+  --color-bg-hover:     #1A1A2E;
+  --color-border:       #1E1E1E;
+  --color-border-light: #2A2A2A;
+
+  --color-brand:        #E8720C;
+  --color-brand-light:  #FF8C3A;
+  --color-brand-dark:   #B35500;
+
+  --color-success:      #22C55E;
+  --color-warning:      #F59E0B;
+  --color-error:        #EF4444;
+  --color-info:         #3B82F6;
+
+  --color-text-primary:   #F5F5F5;
+  --color-text-secondary: #A3A3A3;
+  --color-text-disabled:  #525252;
+
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-xl:  12px;
+
+  --shadow-panel: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-menu:  0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* ── 浅色主题覆盖 ── */
+[data-theme="light"] {
+  --color-bg-base:      #FFFFFF;
+  --color-bg-panel:     #F8F9FA;
+  --color-bg-hover:     #E9ECEF;
+  --color-border:       #DEE2E6;
+  --color-border-light: #CED4DA;
+
+  --color-brand:        #E8720C;
+  --color-brand-light:  #FF8C3A;
+  --color-brand-dark:   #B35500;
+
+  --color-success:      #16A34A;
+  --color-warning:      #D97706;
+  --color-error:        #DC2626;
+  --color-info:         #2563EB;
+
+  --color-text-primary:   #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-text-disabled:  #9CA3AF;
+
+  --shadow-panel: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-menu:  0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* ── 全局基础 ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ── 滚动条 ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A3A;
+}
+
+/* ── 可选文字 ── */
+.selectable {
+  user-select: text;
+}
+
+/* ── 打字机动效 ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-brand);
+  animation: blink 1s ease infinite;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+}
+
+/* ── 淡入动效 ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 200ms ease-out;
+}
+
+/* ── 玻璃面板 ── */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── 代码块 ── */
+pre, code {
+  font-family: var(--font-mono);
+}
+
+/* ── 拖拽分隔线 ── */
+.resize-handle {
+  width: 1px;
+  background: var(--color-border);
+  cursor: col-resize;
+  transition: background 150ms;
+  flex-shrink: 0;
+  position: relative;
+}
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  inset: 0 -3px;
+}
+.resize-handle:hover,
+.resize-handle.dragging {
+  background: var(--color-brand);
+}
+
+/* ── Tauri 标题栏拖拽区 ── */
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+.titlebar-nodrag {
+  -webkit-app-region: no-drag;
+}
+
+/* ── 步骤状态颜色 ── */
+.step-done    { color: var(--color-success); }
+.step-running { color: var(--color-info); }
+.step-pending { color: var(--color-text-disabled); }
+.step-error   { color: var(--color-error); }
+
+/* ── 文件变更标记 ── */
+.file-added    { color: var(--color-success); }
+.file-modified { color: var(--color-warning); }
+.file-deleted  { color: var(--color-error); }
